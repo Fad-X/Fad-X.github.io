@@ -1,18 +1,18 @@
 # Site settings
 title: "root💀Fad-X:~#"
-description: "Security Analyst (SOC) · DFIR · Detection & Response — security tooling, threat-hunting projects, and hands-on labs by Fadilulah Ajeigbe (Fad-X)."
+description: "Offensive security, adversary simulation, DFIR, and detection engineering: security tooling, CVE research, and hands-on labs by Fadilulah Ajeigbe (Fad-X)."
 tagline: "No machine is 100% efficient."
 author: Fadilulah Ajeigbe
 lang: en
 
-# Canonical URL — required for correct sitemap and link previews
+# Canonical URL: required for correct sitemap and link previews
 url: "https://fad-x.github.io"
 
 # The site is a static custom design (index.html + assets/); Jekyll only
 # runs to generate the sitemap. No theme is loaded.
 theme: null
 
-# Plugins (modern key — replaces the deprecated `gems:`)
+# Plugins (modern key: replaces the deprecated `gems:`)
 plugins:
   - jekyll-sitemap
 

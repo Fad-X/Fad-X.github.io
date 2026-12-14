@@ -1,6 +1,6 @@
 # Fad-X.github.io
 
-> Personal site & security portfolio of **Fadilulah Ajeigbe (Fad-X)** — Security Analyst (SOC) · DFIR · Detection & Response.
+> Personal site and security portfolio of **Fadilulah Ajeigbe (Fad-X)**: offensive security, purple teaming, DFIR, and detection engineering.
 
 **Live:** https://fad-x.github.io
 
@@ -20,7 +20,7 @@ _config.yml         Jekyll config (sitemap generation only)
 
 ## Development
 
-Static site — open `index.html` in a browser, or serve locally:
+Static site: open `index.html` in a browser, or serve locally:
 
 ```sh
 python3 -m http.server 8000
