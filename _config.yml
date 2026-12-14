@@ -1,35 +1,22 @@
 # Site settings
 title: "root💀Fad-X:~#"
 description: "Security Analyst (SOC) · DFIR · Detection & Response — security tooling, threat-hunting projects, and hands-on labs by Fadilulah Ajeigbe (Fad-X)."
-tagline: "No Machine Is 100% efficient!!!"
+tagline: "No machine is 100% efficient."
 author: Fadilulah Ajeigbe
 lang: en
 
-# Theme
-theme: jekyll-theme-hacker
+# Canonical URL — required for correct sitemap and link previews
+url: "https://fad-x.github.io"
 
-# GitHub Pages page options
-show_downloads: false
-show_repo: false
-
-# Author / social (used by jekyll-seo-tag for rich link previews)
-twitter:
-  username: _Fad_X
-social:
-  name: Fadilulah Ajeigbe
-  links:
-    - https://github.com/Fad-X
-    - https://linkedin.com/in/fadilulah-ajeigbe
-    - https://twitter.com/_Fad_X
+# The site is a static custom design (index.html + assets/); Jekyll only
+# runs to generate the sitemap. No theme is loaded.
+theme: null
 
 # Plugins (modern key — replaces the deprecated `gems:`)
 plugins:
   - jekyll-sitemap
-  - jekyll-seo-tag
 
 # Build settings
 exclude:
   - README.md
-  - Gemfile
-  - Gemfile.lock
   - vendor
