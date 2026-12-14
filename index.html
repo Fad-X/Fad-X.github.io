@@ -23,232 +23,293 @@
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/main.css">
+  <script src="assets/js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="bg-grid" aria-hidden="true"></div>
+  <!-- Deep-sea canvas backdrop -->
+  <canvas id="deep" aria-hidden="true"></canvas>
+  <div class="rays" aria-hidden="true"></div>
   <div class="bg-glow bg-glow--one" aria-hidden="true"></div>
   <div class="bg-glow bg-glow--two" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <nav class="nav" aria-label="Main">
-      <a class="nav__brand" href="#top">root<span class="accent">💀</span>Fad-X<span class="cursor" aria-hidden="true">▊</span></a>
-      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu">menu</button>
-      <ul class="nav__links" id="nav-menu">
-        <li><a href="#about">whoami</a></li>
-        <li><a href="#research">research</a></li>
-        <li><a href="#projects">projects</a></li>
-        <li><a href="#certs">certs</a></li>
-        <li><a href="#writeups">write-ups</a></li>
-        <li><a href="#contact">contact</a></li>
+  <!-- Floating command pill -->
+  <header class="dock">
+    <nav class="dock__inner" aria-label="Main">
+      <a class="dock__brand" href="#top">root<span class="accent">💀</span>Fad-X<span class="cursor" aria-hidden="true">▊</span></a>
+      <button class="dock__toggle" aria-expanded="false" aria-controls="dock-menu">menu</button>
+      <ul class="dock__links" id="dock-menu">
+        <li><a href="#about" data-nav="about">whoami</a></li>
+        <li><a href="#research" data-nav="research">research</a></li>
+        <li><a href="#projects" data-nav="projects">projects</a></li>
+        <li><a href="#certs" data-nav="certs">certs</a></li>
+        <li><a href="#writeups" data-nav="writeups">write-ups</a></li>
+        <li><a class="dock__cta" href="#contact">contact</a></li>
       </ul>
     </nav>
   </header>
 
   <main id="main">
-    <!-- ============================ HERO ============================ -->
+    <!-- ============================ HERO: split console ============================ -->
     <section class="hero" id="top">
-      <p class="hero__kicker mono">// offensive security · purple teaming · dfir</p>
-      <h1 class="hero__name">Fadilulah <span class="gradient-text">Ajeigbe</span></h1>
-      <p class="hero__aka mono">a.k.a <strong>Fad-X</strong> · Penetration Tester · Adversary Simulation & Red Teaming · DFIR · Detection Engineering</p>
-      <p class="hero__tagline">Break it. Understand it. Defend it. <em>No machine is 100% efficient.</em></p>
-
-      <div class="hero__links">
-        <a class="chip" href="https://github.com/Fad-X" target="_blank" rel="noopener noreferrer">
-          <span class="chip__glyph" aria-hidden="true">⌘</span> GitHub</a>
-        <a class="chip" href="https://linkedin.com/in/fadilulah-ajeigbe" target="_blank" rel="noopener noreferrer">
-          <span class="chip__glyph" aria-hidden="true">in</span> LinkedIn</a>
-        <a class="chip" href="https://twitter.com/_Fad_X" target="_blank" rel="noopener noreferrer">
-          <span class="chip__glyph" aria-hidden="true">✕</span> @_Fad_X</a>
-      </div>
-
-      <div class="terminal" role="img" aria-label="Terminal window showing whoami output">
-        <div class="terminal__bar">
-          <span class="dot dot--r" aria-hidden="true"></span>
-          <span class="dot dot--y" aria-hidden="true"></span>
-          <span class="dot dot--g" aria-hidden="true"></span>
-          <span class="terminal__title mono">fad-x@soc: ~/whoami</span>
-        </div>
-        <div class="terminal__body mono">
-          <p><span class="prompt">root💀Fad-X:~#</span> whoami</p>
-          <p class="out">Penetration tester and security analyst. I assess web apps, APIs, and</p>
-          <p class="out">enterprise environments, chain weaknesses into real attack paths, and</p>
-          <p class="out">deliver prioritized, actionable remediation guidance. Backed by SOC and</p>
-          <p class="out">detection engineering experience, so I detect and respond by thinking</p>
-          <p class="out">like the attacker.</p>
-          <p><span class="prompt">root💀Fad-X:~#</span> <span class="cursor" aria-hidden="true">▊</span></p>
+      <div class="hero__left">
+        <p class="hero__kicker mono">// operator profile · v2026</p>
+        <h1 class="hero__name">
+          <span class="hero__first" data-scramble>Fadilulah</span>
+          <span class="hero__last gradient-text">Ajeigbe</span>
+        </h1>
+        <p class="hero__aka mono">a.k.a <strong>Fad-X</strong></p>
+        <p class="hero__roles mono">
+          Penetration Tester
+          <span class="hero__sep" aria-hidden="true">▸</span> Adversary Simulation & Red Teaming
+          <span class="hero__sep" aria-hidden="true">▸</span> DFIR
+          <span class="hero__sep" aria-hidden="true">▸</span> Detection Engineering
+        </p>
+        <p class="hero__tagline">Break it. Understand it. Defend it. <em>No machine is 100% efficient.</em></p>
+        <div class="hero__links">
+          <a class="chip chip--magnetic" href="https://github.com/Fad-X" target="_blank" rel="noopener noreferrer">
+            <span class="chip__glyph" aria-hidden="true">⌘</span> GitHub</a>
+          <a class="chip chip--magnetic" href="https://linkedin.com/in/fadilulah-ajeigbe" target="_blank" rel="noopener noreferrer">
+            <span class="chip__glyph" aria-hidden="true">in</span> LinkedIn</a>
+          <a class="chip chip--magnetic" href="https://twitter.com/_Fad_X" target="_blank" rel="noopener noreferrer">
+            <span class="chip__glyph" aria-hidden="true">✕</span> @_Fad_X</a>
         </div>
       </div>
+
+      <aside class="hero__right">
+        <div class="terminal" role="img" aria-label="Terminal window showing whoami output">
+          <div class="terminal__bar">
+            <span class="dot dot--r" aria-hidden="true"></span>
+            <span class="dot dot--y" aria-hidden="true"></span>
+            <span class="dot dot--g" aria-hidden="true"></span>
+            <span class="terminal__title mono">fad-x@soc: ~/whoami</span>
+          </div>
+          <div class="terminal__body mono" id="typer">
+            <p><span class="prompt">root💀Fad-X:~#</span> <span data-type-line>whoami</span></p>
+            <p class="out" data-type-line>Penetration tester and security analyst. I assess</p>
+            <p class="out" data-type-line>web apps, APIs, and enterprise environments, chain</p>
+            <p class="out" data-type-line>weaknesses into real attack paths, and deliver</p>
+            <p class="out" data-type-line>prioritized, actionable remediation guidance. Backed</p>
+            <p class="out" data-type-line>by SOC and detection engineering experience, so I</p>
+            <p class="out" data-type-line>detect and respond by thinking like the attacker.</p>
+            <p><span class="prompt">root💀Fad-X:~#</span> <span class="cursor" aria-hidden="true">▊</span></p>
+          </div>
+        </div>
+        <div class="sonar mono" aria-hidden="true">
+          <span class="sonar__ring"></span>
+          <span class="sonar__ring sonar__ring--2"></span>
+          <span class="sonar__label">signal: active</span>
+        </div>
+      </aside>
     </section>
 
-    <!-- ============================ ABOUT ============================ -->
+    <!-- ============================ KINETIC BAND ============================ -->
+    <div class="band" aria-hidden="true">
+      <div class="band__track band__track--left">
+        <span class="band__item">PENETRATION TESTING</span><span class="band__dot">◆</span>
+        <span class="band__item">ADVERSARY SIMULATION</span><span class="band__dot">◆</span>
+        <span class="band__item">RED TEAMING</span><span class="band__dot">◆</span>
+        <span class="band__item">ACTIVE DIRECTORY</span><span class="band__dot">◆</span>
+        <span class="band__item">WEB & API SECURITY</span><span class="band__dot">◆</span>
+        <span class="band__item">PURPLE TEAMING</span><span class="band__dot">◆</span>
+        <span class="band__item">PENETRATION TESTING</span><span class="band__dot">◆</span>
+        <span class="band__item">ADVERSARY SIMULATION</span><span class="band__dot">◆</span>
+        <span class="band__item">RED TEAMING</span><span class="band__dot">◆</span>
+        <span class="band__item">ACTIVE DIRECTORY</span><span class="band__dot">◆</span>
+        <span class="band__item">WEB & API SECURITY</span><span class="band__dot">◆</span>
+        <span class="band__dot">◆</span>
+      </div>
+    </div>
+
+    <!-- ============================ ABOUT: asymmetric ============================ -->
     <section class="section" id="about">
-      <h2 class="section__title mono"><span class="section__num">0x01</span> whoami</h2>
+      <div class="section__head">
+        <span class="section__num mono">0x01</span>
+        <h2 class="section__title mono" data-scramble>whoami</h2>
+        <span class="section__rule" aria-hidden="true"></span>
+      </div>
       <div class="about">
-        <p>
-          Offensive security practitioner with hands-on experience assessing web applications,
-          APIs, and enterprise environments. I identify and exploit vulnerabilities, chain
-          weaknesses from OWASP Top 10 web flaws into Active Directory attack paths such as
-          Kerberoasting, AS-REP roasting, and lateral movement, and deliver executive and
-          technical reports with prioritized remediation guidance. A SOC and detection
-          engineering background brings a defender's perspective to realistic, evasion-aware
-          testing, and I build automation that turns raw telemetry into clear, actionable
-          findings.
-        </p>
-        <ul class="skills" aria-label="Core areas">
-          <li class="skill">Penetration Testing</li>
-          <li class="skill">Adversary Simulation</li>
-          <li class="skill">Red Teaming</li>
-          <li class="skill">Active Directory</li>
-          <li class="skill">Web & API Security</li>
-          <li class="skill">Purple Teaming</li>
-          <li class="skill">SOC Operations</li>
-          <li class="skill">Incident Response</li>
-          <li class="skill">Threat Hunting</li>
-          <li class="skill">Digital Forensics (DFIR)</li>
-          <li class="skill">Detection Engineering</li>
-          <li class="skill">Memory Forensics</li>
-          <li class="skill">Security Automation</li>
-        </ul>
+        <div class="about__text">
+          <p>
+            Offensive security practitioner with hands-on experience assessing web applications,
+            APIs, and enterprise environments. I identify and exploit vulnerabilities, chain
+            weaknesses from OWASP Top 10 web flaws into Active Directory attack paths such as
+            Kerberoasting, AS-REP roasting, and lateral movement, and deliver executive and
+            technical reports with prioritized remediation guidance. A SOC and detection
+            engineering background brings a defender's perspective to realistic, evasion-aware
+            testing, and I build automation that turns raw telemetry into clear, actionable
+            findings.
+          </p>
+          <ul class="skills" aria-label="Core areas">
+            <li class="skill">Penetration Testing</li>
+            <li class="skill">Adversary Simulation</li>
+            <li class="skill">Red Teaming</li>
+            <li class="skill">Active Directory</li>
+            <li class="skill">Web & API Security</li>
+            <li class="skill">Purple Teaming</li>
+            <li class="skill">SOC Operations</li>
+            <li class="skill">Incident Response</li>
+            <li class="skill">Threat Hunting</li>
+            <li class="skill">Digital Forensics (DFIR)</li>
+            <li class="skill">Detection Engineering</li>
+            <li class="skill">Memory Forensics</li>
+            <li class="skill">Security Automation</li>
+          </ul>
+        </div>
         <ul class="facts" aria-label="Education and background">
           <li class="fact">
-            <p class="fact__label">Education</p>
-            <p class="fact__value">B.Tech, Cybersecurity Science (First-Class Honours)<br><small>Ladoke Akintola University of Technology, 2024</small></p>
+            <p class="fact__label mono">education</p>
+            <p class="fact__value">B.Tech, Cybersecurity Science (First-Class Honours)</p>
+            <p class="fact__sub">Ladoke Akintola University of Technology, 2024</p>
           </li>
           <li class="fact">
-            <p class="fact__label">Leadership</p>
-            <p class="fact__value">President, Cybersecurity Science Student Association<br><small>Co-Founder, Olympus Students Cybersecurity Guild</small></p>
+            <p class="fact__label mono">leadership</p>
+            <p class="fact__value">President, Cybersecurity Science Student Association</p>
+            <p class="fact__sub">Co-Founder, Olympus Students Cybersecurity Guild</p>
           </li>
           <li class="fact">
-            <p class="fact__label">Languages</p>
-            <p class="fact__value">English (native)<br><small>Arabic (B Level), French (A Level)</small></p>
+            <p class="fact__label mono">languages</p>
+            <p class="fact__value">English (native)</p>
+            <p class="fact__sub">Arabic (B Level), French (A Level)</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- ============================ RESEARCH ============================ -->
+    <!-- ============================ RESEARCH: SOC alert console ============================ -->
     <section class="section" id="research">
-      <h2 class="section__title mono"><span class="section__num">0x02</span> vulnerability research</h2>
-      <article class="research">
-        <p class="research__cve">CVE-2026-117551</p>
-        <h3 class="research__title">jDownloads 4.1.7 and earlier: authenticated frontend upload to remote code execution</h3>
-        <ul class="research__meta">
-          <li class="tag tag--live">CVSS 3.1: 8.8 High</li>
-          <li class="tag tag--dev">9.8 with guest submissions</li>
-          <li class="tag tag--live">CWE-434</li>
-          <li class="tag tag--live">Fixed in 4.1.8</li>
-          <li class="tag tag--dev">Disclosed 2026-11-16</li>
-        </ul>
-        <p class="research__desc">
-          An authenticated user with frontend download-submission privileges can upload a PHP
-          webshell disguised as an image through the screenshot and thumbnail upload handler of
-          the jDownloads extension for Joomla. The thumbnail path performs no extension check and
-          trusts the client-supplied MIME type, so a spoofed image upload lands in a web-accessible
-          directory and yields remote code execution as the web server user. Reported to the
-          vendor on 2026-09-08 and fixed in jDownloads 4.1.8.
-        </p>
-        <a class="card__link mono" href="https://github.com/Fad-X/CVE-20260-117551" target="_blank" rel="noopener noreferrer">advisory & proof of concept →</a>
+      <div class="section__head">
+        <span class="section__num mono">0x02</span>
+        <h2 class="section__title mono" data-scramble>vulnerability research</h2>
+        <span class="section__rule" aria-hidden="true"></span>
+      </div>
+
+      <article class="alert-console">
+        <div class="alert-console__sev" aria-hidden="true"></div>
+        <div class="alert-console__body">
+          <header class="alert-console__head">
+            <p class="alert-console__badge mono"><span class="pulse-dot" aria-hidden="true"></span>severity: high</p>
+            <p class="alert-console__cve mono">CVE-2026-117551</p>
+          </header>
+          <h3 class="alert-console__title">jDownloads 4.1.7 and earlier: authenticated frontend upload to remote code execution</h3>
+          <dl class="alert-console__grid mono">
+            <div><dt>cvss 3.1</dt><dd>8.8 High (9.8 with guest submissions)</dd></div>
+            <div><dt>cwe</dt><dd>CWE-434 Unrestricted Upload of File with Dangerous Type</dd></div>
+            <div><dt>product</dt><dd>jDownloads for Joomla 4 / 5 / 6</dd></div>
+            <div><dt>fixed in</dt><dd>4.1.8</dd></div>
+            <div><dt>reported</dt><dd>2026-09-08</dd></div>
+            <div><dt>disclosed</dt><dd>2026-11-16</dd></div>
+          </dl>
+          <p class="alert-console__desc">
+            An authenticated user with frontend download-submission privileges can upload a PHP
+            webshell disguised as an image through the screenshot and thumbnail upload handler.
+            The thumbnail path performs no extension check and trusts the client-supplied MIME
+            type, so a spoofed image upload lands in a web-accessible directory and yields remote
+            code execution as the web server user. Reported to the vendor on 2026-09-08 and fixed
+            in jDownloads 4.1.8.
+          </p>
+          <a class="alert-console__link mono" href="https://github.com/Fad-X/CVE-20260-117551" target="_blank" rel="noopener noreferrer">open advisory & proof of concept →</a>
+        </div>
       </article>
     </section>
 
-    <!-- ============================ PROJECTS ============================ -->
+    <!-- ============================ PROJECTS: bento ============================ -->
     <section class="section" id="projects">
-      <h2 class="section__title mono"><span class="section__num">0x03</span> projects</h2>
+      <div class="section__head">
+        <span class="section__num mono">0x03</span>
+        <h2 class="section__title mono" data-scramble>projects</h2>
+        <span class="section__rule" aria-hidden="true"></span>
+      </div>
       <p class="section__lead">Security tooling I have built to support testing, detection, response, and forensics.</p>
 
-      <div class="cards">
-        <article class="card">
-          <div class="card__head">
-            <h3 class="card__title"><a href="https://github.com/Fad-X/easy-ad" target="_blank" rel="noopener noreferrer">easy-ad</a></h3>
+      <div class="bento">
+        <article class="tile tile--wide spotlight">
+          <div class="tile__head">
+            <h3 class="tile__title"><a href="https://github.com/Fad-X/easy-ad" target="_blank" rel="noopener noreferrer">easy-ad</a></h3>
             <span class="tag tag--live">public</span>
           </div>
-          <p class="card__stack mono">Rust · Active Directory</p>
-          <p class="card__desc">
+          <p class="tile__stack mono">Rust · Active Directory</p>
+          <p class="tile__desc">
             Fast, automated Active Directory enumeration and attack-path scanner. Native Rust
             over LDAP, SMB, WinRM, MSSQL, and RDP, with Kerberoasting, BloodHound CE data
             collection, and PDF reports.
           </p>
-          <a class="card__link mono" href="https://github.com/Fad-X/easy-ad" target="_blank" rel="noopener noreferrer">view repo →</a>
+          <a class="tile__link mono" href="https://github.com/Fad-X/easy-ad" target="_blank" rel="noopener noreferrer">view repo →</a>
         </article>
 
-        <article class="card">
-          <div class="card__head">
-            <h3 class="card__title"><a href="https://github.com/Fad-X/webmeasy" target="_blank" rel="noopener noreferrer">webmeasy</a></h3>
+        <article class="tile tile--wide spotlight">
+          <div class="tile__head">
+            <h3 class="tile__title"><a href="https://github.com/Fad-X/webmeasy" target="_blank" rel="noopener noreferrer">webmeasy</a></h3>
             <span class="tag tag--live">public</span>
           </div>
-          <p class="card__stack mono">Rust · Web</p>
-          <p class="card__desc">
+          <p class="tile__stack mono">Rust · Web</p>
+          <p class="tile__desc">
             Rust-based web application enumeration: subdomain mapping for external attack
             surface, Nuclei template scanning, backup and configuration fuzzing, and .git
             exposure detection.
           </p>
-          <a class="card__link mono" href="https://github.com/Fad-X/webmeasy" target="_blank" rel="noopener noreferrer">view repo →</a>
+          <a class="tile__link mono" href="https://github.com/Fad-X/webmeasy" target="_blank" rel="noopener noreferrer">view repo →</a>
         </article>
 
-        <article class="card">
-          <div class="card__head">
-            <h3 class="card__title"><a href="https://github.com/Fad-X/MemScout" target="_blank" rel="noopener noreferrer">MemScout</a></h3>
+        <article class="tile spotlight">
+          <div class="tile__head">
+            <h3 class="tile__title"><a href="https://github.com/Fad-X/MemScout" target="_blank" rel="noopener noreferrer">MemScout</a></h3>
             <span class="tag tag--live">public</span>
           </div>
-          <p class="card__stack mono">Python · Volatility 3</p>
-          <p class="card__desc">
+          <p class="tile__stack mono">Python · Volatility 3</p>
+          <p class="tile__desc">
             Memory-forensics automation for DFIR. Runs Volatility 3 plugins, flags suspicious
-            activity (malicious processes, code injection, network anomalies), and generates
-            analyst-ready reports from a single command. Cross-platform (Windows, Linux, macOS).
+            activity, and generates analyst-ready reports from a single command.
           </p>
-          <a class="card__link mono" href="https://github.com/Fad-X/MemScout" target="_blank" rel="noopener noreferrer">view repo →</a>
+          <a class="tile__link mono" href="https://github.com/Fad-X/MemScout" target="_blank" rel="noopener noreferrer">view repo →</a>
         </article>
 
-        <article class="card">
-          <div class="card__head">
-            <h3 class="card__title"><a href="https://github.com/Fad-X/Eye-Shaa" target="_blank" rel="noopener noreferrer">Eye-Shaa</a></h3>
+        <article class="tile spotlight">
+          <div class="tile__head">
+            <h3 class="tile__title"><a href="https://github.com/Fad-X/Eye-Shaa" target="_blank" rel="noopener noreferrer">Eye-Shaa</a></h3>
             <span class="tag tag--live">public</span>
           </div>
-          <p class="card__stack mono">Python · VirusTotal API</p>
-          <p class="card__desc">
-            Threat-intel enrichment tool that scores IP reputation via VirusTotal. Bulk-checks
-            IOCs from a file and triages them into harmless, suspicious, malicious, or
-            failed-lookup buckets.
+          <p class="tile__stack mono">Python · VirusTotal API</p>
+          <p class="tile__desc">
+            Threat-intel enrichment tool that scores IP reputation via VirusTotal and triages
+            IOCs into harmless, suspicious, malicious, or failed-lookup buckets.
           </p>
-          <a class="card__link mono" href="https://github.com/Fad-X/Eye-Shaa" target="_blank" rel="noopener noreferrer">view repo →</a>
+          <a class="tile__link mono" href="https://github.com/Fad-X/Eye-Shaa" target="_blank" rel="noopener noreferrer">view repo →</a>
         </article>
 
-        <article class="card">
-          <div class="card__head">
-            <h3 class="card__title"><a href="https://github.com/Fad-X/Artificial-Neural-Network-Phishing-Detection-System" target="_blank" rel="noopener noreferrer">ANN Phishing Detection</a></h3>
+        <article class="tile spotlight">
+          <div class="tile__head">
+            <h3 class="tile__title"><a href="https://github.com/Fad-X/Artificial-Neural-Network-Phishing-Detection-System" target="_blank" rel="noopener noreferrer">ANN Phishing Detection</a></h3>
             <span class="tag tag--live">public</span>
           </div>
-          <p class="card__stack mono">Python · ML</p>
-          <p class="card__desc">
-            Artificial neural network that classifies URLs as legitimate or phishing from URL
-            features, trained on OpenPhish and legitimate-site datasets. Applied ML for email
-            and web threat detection.
+          <p class="tile__stack mono">Python · ML</p>
+          <p class="tile__desc">
+            Neural network that classifies URLs as legitimate or phishing from URL features,
+            trained on OpenPhish and legitimate-site datasets.
           </p>
-          <a class="card__link mono" href="https://github.com/Fad-X/Artificial-Neural-Network-Phishing-Detection-System" target="_blank" rel="noopener noreferrer">view repo →</a>
+          <a class="tile__link mono" href="https://github.com/Fad-X/Artificial-Neural-Network-Phishing-Detection-System" target="_blank" rel="noopener noreferrer">view repo →</a>
         </article>
 
-        <article class="card">
-          <div class="card__head">
-            <h3 class="card__title">Wazuh AI SOC Analyst</h3>
+        <article class="tile tile--dev spotlight">
+          <div class="tile__head">
+            <h3 class="tile__title">Wazuh AI SOC Analyst</h3>
             <span class="tag tag--dev">in development</span>
           </div>
-          <p class="card__stack mono">Python · Wazuh · LLM tooling</p>
-          <p class="card__desc">
+          <p class="tile__stack mono">Python · Wazuh · LLM tooling</p>
+          <p class="tile__desc">
             A read-only AI analyst layer over an existing Wazuh deployment. Investigates
             telemetry, correlates events into timelines, and produces SOC-grade findings.
-            Private repo for now.
           </p>
         </article>
 
-        <article class="card">
-          <div class="card__head">
-            <h3 class="card__title">AEGIS</h3>
+        <article class="tile tile--dev tile--aegis spotlight">
+          <div class="tile__head">
+            <h3 class="tile__title">AEGIS</h3>
             <span class="tag tag--dev">private</span>
           </div>
-          <p class="card__stack mono">Rust · Python · OpenSearch</p>
-          <p class="card__desc">
+          <p class="tile__stack mono">Rust · Python · OpenSearch</p>
+          <p class="tile__desc">
             Unified EDR platform in development: endpoint telemetry, detection, response, and a
             security operations console. Private repository while under active development.
           </p>
@@ -258,45 +319,49 @@
 
     <!-- ============================ CERTIFICATIONS ============================ -->
     <section class="section" id="certs">
-      <h2 class="section__title mono"><span class="section__num">0x04</span> certifications</h2>
+      <div class="section__head">
+        <span class="section__num mono">0x04</span>
+        <h2 class="section__title mono" data-scramble>certifications</h2>
+        <span class="section__rule" aria-hidden="true"></span>
+      </div>
       <p class="section__lead">Proctored examinations.</p>
       <ul class="cert-grid">
-        <li class="cert">
+        <li class="cert spotlight">
           <span class="cert__badge mono" aria-hidden="true">CRTA</span>
           <div>
             <p class="cert__name">Certified Red Team Analyst</p>
             <p class="cert__issuer">CRTA</p>
           </div>
         </li>
-        <li class="cert">
+        <li class="cert spotlight">
           <span class="cert__badge mono" aria-hidden="true">eJPT</span>
           <div>
             <p class="cert__name">eLearnSecurity Junior Penetration Tester</p>
             <p class="cert__issuer">INE</p>
           </div>
         </li>
-        <li class="cert">
+        <li class="cert spotlight">
           <span class="cert__badge mono" aria-hidden="true">HTB</span>
           <div>
             <p class="cert__name">Prolab: Puppet (Advanced)</p>
             <p class="cert__issuer">Hack The Box</p>
           </div>
         </li>
-        <li class="cert">
+        <li class="cert spotlight">
           <span class="cert__badge mono" aria-hidden="true">CAP</span>
           <div>
             <p class="cert__name">Certified AppSec Practitioner</p>
             <p class="cert__issuer">The SecOps Group</p>
           </div>
         </li>
-        <li class="cert">
+        <li class="cert spotlight">
           <span class="cert__badge mono" aria-hidden="true">CNSP</span>
           <div>
             <p class="cert__name">Certified Network Security Practitioner</p>
             <p class="cert__issuer">The SecOps Group</p>
           </div>
         </li>
-        <li class="cert">
+        <li class="cert spotlight">
           <span class="cert__badge mono" aria-hidden="true">CC</span>
           <div>
             <p class="cert__name">Certified in Cybersecurity</p>
@@ -313,106 +378,112 @@
 
     <!-- ============================ TOOLBELT ============================ -->
     <section class="section" id="toolbelt">
-      <h2 class="section__title mono"><span class="section__num">0x05</span> toolbelt</h2>
+      <div class="section__head">
+        <span class="section__num mono">0x05</span>
+        <h2 class="section__title mono" data-scramble>toolbelt</h2>
+        <span class="section__rule" aria-hidden="true"></span>
+      </div>
       <div class="toolbelt">
-        <div class="tool-group">
+        <div class="tool-group spotlight">
           <h3 class="tool-group__title mono">// web & api</h3>
           <p>Burp Suite, OWASP ZAP, ffuf, SQLmap, Nikto, gobuster. OWASP Top 10, OWASP API Security Top 10, OWASP WSTG methodology.</p>
         </div>
-        <div class="tool-group">
+        <div class="tool-group spotlight">
           <h3 class="tool-group__title mono">// active directory & network</h3>
           <p>BloodHound/SharpHound, Impacket, NetExec/CrackMapExec, Rubeus, Responder, Kerbrute, Mimikatz. Kerberoasting, AS-REP roasting, DCSync, pass-the-hash, lateral movement, privilege escalation.</p>
         </div>
-        <div class="tool-group">
+        <div class="tool-group spotlight">
           <h3 class="tool-group__title mono">// exploitation & recon</h3>
           <p>Nmap, Metasploit, netcat, Hydra, Hashcat, John the Ripper. Enumeration, password attacks, post-exploitation.</p>
         </div>
-        <div class="tool-group">
+        <div class="tool-group spotlight">
           <h3 class="tool-group__title mono">// adversary simulation</h3>
           <p>C2 operations with Havoc and Sliver, phishing, persistence, lateral movement, AV and EDR evasion research.</p>
         </div>
-        <div class="tool-group">
+        <div class="tool-group spotlight">
           <h3 class="tool-group__title mono">// purple team & defensive</h3>
           <p>SIEM (ArcSight, QRadar, Rapid7 InsightIDR), EDR (CrowdStrike, SentinelOne, Carbon Black), detection engineering, attacker-informed defense.</p>
         </div>
-        <div class="tool-group">
+        <div class="tool-group spotlight">
           <h3 class="tool-group__title mono">// methodology & platforms</h3>
           <p>MITRE ATT&CK, PTES, Cyber Kill Chain, OWASP. Windows, Windows Server, Active Directory, Linux, Azure, AWS. Python, Bash, PowerShell, SQL, Rust.</p>
         </div>
       </div>
     </section>
 
-    <!-- ============================ WRITE-UPS ============================ -->
+    <!-- ============================ WRITE-UPS: signal log ============================ -->
     <section class="section" id="writeups">
-      <h2 class="section__title mono"><span class="section__num">0x06</span> hands-on: ctf write-ups</h2>
+      <div class="section__head">
+        <span class="section__num mono">0x06</span>
+        <h2 class="section__title mono" data-scramble>hands-on: ctf write-ups</h2>
+        <span class="section__rule" aria-hidden="true"></span>
+      </div>
       <p class="section__lead">Offensive labs I have documented. Understanding attacker tradecraft firsthand makes for sharper detection and response.</p>
 
-      <div class="writeups">
-        <div class="writeup-group">
-          <h3 class="writeup-group__title mono">// hackthebox</h3>
-          <ul class="writeup-list">
-            <li><span class="writeup-date mono">2023-05-16</span><span class="writeup-name">PC</span><a class="writeup-link mono" href="https://github.com/Fad-X/Write-Up/blob/main/htb/PC/Hack%20The%20Box%20PC%20384d9e92dc2a4799b60ea6bb3dea9892.md" target="_blank" rel="noopener noreferrer">read →</a></li>
-            <li><span class="writeup-date mono">2023-05-23</span><span class="writeup-name">Precious</span><a class="writeup-link mono" href="https://github.com/Fad-X/Write-Up/blob/main/htb/precious/Hack%20The%20Box%20Precious%20fec6cf67dcae43dfb0f8276daf44ef77.md" target="_blank" rel="noopener noreferrer">read →</a></li>
-            <li><span class="writeup-date mono">2023-10-28</span><span class="writeup-name">Nibbles</span><a class="writeup-link mono" href="https://github.com/Fad-X/Write-Up/blob/main/htb/NIBBLES/NIBBLES/HTB%20NIBBLES%20Walkthrough%20FAD-X.md" target="_blank" rel="noopener noreferrer">read →</a></li>
-          </ul>
-        </div>
-
-        <div class="writeup-group">
-          <h3 class="writeup-group__title mono">// tryhackme</h3>
-          <ul class="writeup-list">
-            <li><span class="writeup-date mono">2023-05-26</span><span class="writeup-name">Valley</span><a class="writeup-link mono" href="https://github.com/Fad-X/Write-Up/blob/main/thm/Valley/TRYHACKME%20Valley%20b8efeb18d0f14105a88e7ce8374ac0e4.md" target="_blank" rel="noopener noreferrer">read →</a></li>
-            <li><span class="writeup-date mono">2023-06-02</span><span class="writeup-name">Capture!</span><a class="writeup-link mono" href="https://github.com/Fad-X/Write-Up/blob/main/thm/Capture/TRYHACKME%20CAPTURE!%206b09ddb609fc40c788877387d8567ffd.md" target="_blank" rel="noopener noreferrer">read →</a></li>
-          </ul>
-        </div>
-
-        <div class="writeup-group">
-          <h3 class="writeup-group__title mono">// vulnhub</h3>
-          <ul class="writeup-list">
-            <li><span class="writeup-date mono">2023-06-12</span><span class="writeup-name">Scarlet Speedster</span><a class="writeup-link mono" href="https://github.com/Fad-X/Write-Up/blob/main/labs/Scarlet%20Speedster%20b1b89bf70da94cf5894f1b7bf906a09a.md" target="_blank" rel="noopener noreferrer">read →</a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================ LABS ============================ -->
-    <section class="section" id="labs">
-      <h2 class="section__title mono"><span class="section__num">0x07</span> labs & infrastructure</h2>
-      <ul class="writeup-list writeup-list--wide">
-        <li>
-          <span class="writeup-date mono">2023-10-24</span>
-          <span class="writeup-name"><a href="https://github.com/Fad-X/Write-Up/tree/main/AWS%20GOAD%20Setup" target="_blank" rel="noopener noreferrer">AWS GOAD Setup</a></span>
-          <span class="writeup-note">Built the Game of Active Directory (GOAD) lab on AWS: an environment for practicing AD attack detection and response.</span>
+      <ul class="log">
+        <li class="log__row">
+          <span class="log__date mono">2023-05-16</span>
+          <span class="log__tag mono">hackthebox</span>
+          <span class="log__name">PC</span>
+          <a class="log__link mono" href="https://github.com/Fad-X/Write-Up/blob/main/htb/PC/Hack%20The%20Box%20PC%20384d9e92dc2a4799b60ea6bb3dea9892.md" target="_blank" rel="noopener noreferrer">read →</a>
+        </li>
+        <li class="log__row">
+          <span class="log__date mono">2023-05-23</span>
+          <span class="log__tag mono">hackthebox</span>
+          <span class="log__name">Precious</span>
+          <a class="log__link mono" href="https://github.com/Fad-X/Write-Up/blob/main/htb/precious/Hack%20The%20Box%20Precious%20fec6cf67dcae43dfb0f8276daf44ef77.md" target="_blank" rel="noopener noreferrer">read →</a>
+        </li>
+        <li class="log__row">
+          <span class="log__date mono">2023-10-28</span>
+          <span class="log__tag mono">hackthebox</span>
+          <span class="log__name">Nibbles</span>
+          <a class="log__link mono" href="https://github.com/Fad-X/Write-Up/blob/main/htb/NIBBLES/NIBBLES/HTB%20NIBBLES%20Walkthrough%20FAD-X.md" target="_blank" rel="noopener noreferrer">read →</a>
+        </li>
+        <li class="log__row">
+          <span class="log__date mono">2023-05-26</span>
+          <span class="log__tag mono">tryhackme</span>
+          <span class="log__name">Valley</span>
+          <a class="log__link mono" href="https://github.com/Fad-X/Write-Up/blob/main/thm/Valley/TRYHACKME%20Valley%20b8efeb18d0f14105a88e7ce8374ac0e4.md" target="_blank" rel="noopener noreferrer">read →</a>
+        </li>
+        <li class="log__row">
+          <span class="log__date mono">2023-06-02</span>
+          <span class="log__tag mono">tryhackme</span>
+          <span class="log__name">Capture!</span>
+          <a class="log__link mono" href="https://github.com/Fad-X/Write-Up/blob/main/thm/Capture/TRYHACKME%20CAPTURE!%206b09ddb609fc40c788877387d8567ffd.md" target="_blank" rel="noopener noreferrer">read →</a>
+        </li>
+        <li class="log__row">
+          <span class="log__date mono">2023-06-12</span>
+          <span class="log__tag mono">vulnhub</span>
+          <span class="log__name">Scarlet Speedster</span>
+          <a class="log__link mono" href="https://github.com/Fad-X/Write-Up/blob/main/labs/Scarlet%20Speedster%20b1b89bf70da94cf5894f1b7bf906a09a.md" target="_blank" rel="noopener noreferrer">read →</a>
         </li>
       </ul>
+
+      <div class="lab-callout spotlight">
+        <p class="lab-callout__label mono">// labs & infrastructure</p>
+        <p class="lab-callout__title"><a href="https://github.com/Fad-X/Write-Up/tree/main/AWS%20GOAD%20Setup" target="_blank" rel="noopener noreferrer">AWS GOAD Setup</a> <span class="mono lab-callout__date">2023-10-24</span></p>
+        <p class="lab-callout__desc">Built the Game of Active Directory (GOAD) lab on AWS: an environment for practicing AD attack detection and response.</p>
+      </div>
     </section>
 
     <!-- ============================ CONTACT ============================ -->
     <section class="section section--contact" id="contact">
-      <h2 class="section__title mono"><span class="section__num">0x08</span> contact</h2>
-      <p class="section__lead">Open to offensive security, SOC, and DFIR conversations.</p>
+      <div class="section__head">
+        <span class="section__num mono">0x07</span>
+        <h2 class="section__title mono" data-scramble>open a channel</h2>
+        <span class="section__rule" aria-hidden="true"></span>
+      </div>
+      <p class="contact__line">Open to offensive security, SOC, and DFIR conversations.</p>
       <div class="hero__links">
-        <a class="chip" href="https://linkedin.com/in/fadilulah-ajeigbe" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="chip" href="https://github.com/Fad-X" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="chip" href="https://twitter.com/_Fad_X" target="_blank" rel="noopener noreferrer">@_Fad_X</a>
+        <a class="chip chip--magnetic" href="https://linkedin.com/in/fadilulah-ajeigbe" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="chip chip--magnetic" href="https://github.com/Fad-X" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="chip chip--magnetic" href="https://twitter.com/_Fad_X" target="_blank" rel="noopener noreferrer">@_Fad_X</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer mono">
-    <p><span class="prompt">root💀Fad-X:~#</span> exit | © <span id="year">2026</span> Fadilulah Ajeigbe | built with raw HTML & CSS</p>
+    <p><span class="prompt">root💀Fad-X:~#</span> exit | © <span id="year">2026</span> Fadilulah Ajeigbe | built with raw HTML, CSS & JS</p>
   </footer>
-
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-    const toggle = document.querySelector('.nav__toggle');
-    const menu = document.getElementById('nav-menu');
-    if (toggle && menu) {
-      toggle.addEventListener('click', () => {
-        const open = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', String(!open));
-        menu.classList.toggle('nav__links--open');
-      });
-    }
-  </script>
 </body>
 </html>
