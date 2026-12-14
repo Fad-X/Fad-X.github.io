@@ -602,6 +602,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   overflow: hidden;
 }
 .tile--wide { grid-column: span 3; }
+.tile--full { grid-column: 1 / -1; }
 .tile--dev { background: rgba(7, 40, 50, 0.5); border-style: dashed; }
 .tile--aegis { border-color: rgba(94, 234, 212, 0.35); }
 
